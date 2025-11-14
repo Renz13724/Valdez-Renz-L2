@@ -1,0 +1,164 @@
+Microsoft Windows [Version 10.0.19045.6456]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\acer>mkdir "System Files" "Program Files"
+
+C:\Users\acer>echo sys > sys.txt
+
+C:\Users\acer>echo prog > prog.txt
+
+C:\Users\acer>icacls "System Files"
+System Files NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+             BUILTIN\Administrators:(OI)(CI)(F)
+             DESKTOP-G44JS9G\asus:(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\Users\acer>icacls "Program Files"
+Program Files NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+              BUILTIN\Administrators:(OI)(CI)(F)
+              DESKTOP-G44JS9G\asus:(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\Users\acer>icacls "sys.txt"
+sys.txt NT AUTHORITY\SYSTEM:(F)
+        BUILTIN\Administrators:(F)
+        DESKTOP-G44JS9G\asus:(F)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\Users\acer>icacls "prog.txt"
+prog.txt NT AUTHORITY\SYSTEM:(F)
+         BUILTIN\Administrators:(F)
+         DESKTOP-G44JS9G\asus:(F)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\Users\acer>icacls "system files" /grant desktopUser:(F,M,WDAC)
+desktopUser: No mapping between account names and security IDs was done.
+Successfully processed 0 files; Failed processing 1 files
+
+C:\Users\acer>icacls "system files" /grant DesktopUser:(F,M,WDAC)
+DesktopUser: No mapping between account names and security IDs was done.
+Successfully processed 0 files; Failed processing 1 files
+
+C:\Users\acer>icacls "system files" /grant asus:(F,M,WDAC)
+processed file: system files
+Successfully processed 1 files; Failed processing 0 files
+
+C:\Users\acer>icacls "program files" /grant asus:(F,M,WDAC)
+processed file: program files
+Successfully processed 1 files; Failed processing 0 files
+
+C:\Users\acer>icacls "sys.txt" /deny asus:(D, WDAC)
+Invalid parameter "asus:(D,"
+
+C:\Users\acer>icacls "sys.txt" /deny asus:(D,WDAC)
+processed file: sys.txt
+Successfully processed 1 files; Failed processing 0 files
+
+C:\Users\acer>icacls "prog.txt" /deny asus:(D,WDAC)
+processed file: prog.txt
+Successfully processed 1 files; Failed processing 0 files
+
+C:\Users\acer>icacls "System Files" "Program Files" "sys.txt" "prog.txt"
+Invalid parameter "Program Files"
+
+C:\Users\acer>icacls "System Files"
+System Files DESKTOP-G44JS9G\asus:(F)
+             NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+             BUILTIN\Administrators:(OI)(CI)(F)
+             DESKTOP-G44JS9G\asus:(OI)(CI)(F)
+             NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+             BUILTIN\Administrators:(I)(OI)(CI)(F)
+             DESKTOP-G44JS9G\asus:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\Users\acer>icacls "Program Files"
+Program Files DESKTOP-G44JS9G\asus:(F)
+              NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+              BUILTIN\Administrators:(OI)(CI)(F)
+              DESKTOP-G44JS9G\asus:(OI)(CI)(F)
+              NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+              BUILTIN\Administrators:(I)(OI)(CI)(F)
+              DESKTOP-G44JS9G\asus:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\Users\acer>icacls "sys.txt"
+sys.txt DESKTOP-G44JS9G\asus:(DENY)(D,WDAC)
+        NT AUTHORITY\SYSTEM:(F)
+        BUILTIN\Administrators:(F)
+        DESKTOP-G44JS9G\asus:(RX,W,WO,DC)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        BUILTIN\Administrators:(I)(F)
+        DESKTOP-G44JS9G\asus:(I)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\Users\acer>icacls "prog.txt"
+prog.txt DESKTOP-G44JS9G\asus:(DENY)(D,WDAC)
+         NT AUTHORITY\SYSTEM:(F)
+         BUILTIN\Administrators:(F)
+         DESKTOP-G44JS9G\asus:(RX,W,WO,DC)
+         NT AUTHORITY\SYSTEM:(I)(F)
+         BUILTIN\Administrators:(I)(F)
+         DESKTOP-G44JS9G\asus:(I)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\Users\acer>del sys.txt
+
+C:\Users\acer>rmdir "program files"
+
+C:\Users\acer>icacls users\asus\*.txt /grant asus;(D)
+Invalid parameter "asus;(D)"
+
+C:\Users\acer>icacls users\asus\*.txt /grant asus:(D)
+users\asus\*.txt: The system cannot find the path specified.
+Successfully processed 0 files; Failed processing 1 files
+
+C:\Users\acer>icacls C:\users\asus\*.txt /grant asus:(D)
+processed file: C:\users\asus\mumu_boot.txt
+processed file: C:\users\asus\prog.txt
+Successfully processed 2 files; Failed processing 0 files
+
+C:\Users\acer>icacls C:\users\asus\*.txt
+C:\users\acer\mumu_boot.txt NT AUTHORITY\SYSTEM:(F)
+                            BUILTIN\Administrators:(F)
+                            DESKTOP-G44JS9G\asus:(F)
+                            NT AUTHORITY\SYSTEM:(I)(F)
+                            BUILTIN\Administrators:(I)(F)
+                            DESKTOP-G44JS9G\asus:(I)(F)
+
+C:\users\acer\prog.txt DESKTOP-G44JS9G\asus:(DENY)(WDAC,S)
+                       NT AUTHORITY\SYSTEM:(F)
+                       BUILTIN\Administrators:(F)
+                       DESKTOP-G44JS9G\asus:(M,WO,DC)
+                       NT AUTHORITY\SYSTEM:(I)(F)
+                       BUILTIN\Administrators:(I)(F)
+                       DESKTOP-G44JS9G\asus:(I)(F)
+
+Successfully processed 2 files; Failed processing 0 files
+
+C:\Users\acer>WMIC LOGICALDISK GET NAME
+Name
+C:
+D:
+
+
+C:\Users\acer>chkdsk c: /r
+Access Denied as you do not have sufficient privileges or
+the disk may be locked by another process.
+You have to invoke this utility running in elevated mode
+and make sure the disk is unlocked.
+
+C:\Users\acer>chkdsk c: /f
+Access Denied as you do not have sufficient privileges or
+the disk may be locked by another process.
+You have to invoke this utility running in elevated mode
+and make sure the disk is unlocked.
+
+C:\Users\acer>
